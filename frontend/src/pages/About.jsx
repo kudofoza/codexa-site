@@ -1,9 +1,11 @@
 import React from 'react';
 import { Code2, Rocket, Target, Award } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 
 const About = () => {
+  const { t } = useTranslation();
   const skills = [
     'React & Next.js',
     'Node.js & Python',
@@ -20,23 +22,23 @@ const About = () => {
   const values = [
     {
       icon: Code2,
-      title: 'Quality Code',
-      description: 'Clean, maintainable, and scalable code that stands the test of time.',
+      titleKey: 'about.quality_code_title',
+      descKey: 'about.quality_code_desc',
     },
     {
       icon: Rocket,
-      title: 'Fast Delivery',
-      description: 'Launch-ready products delivered on time, every time.',
+      titleKey: 'about.fast_delivery_title',
+      descKey: 'about.fast_delivery_desc',
     },
     {
       icon: Target,
-      title: 'Results Focus',
-      description: 'Every feature built to drive conversions and revenue.',
+      titleKey: 'about.results_focus_title',
+      descKey: 'about.results_focus_desc',
     },
     {
       icon: Award,
-      title: 'Client Success',
-      description: '98% success rate with 150+ projects delivered.',
+      titleKey: 'about.client_success_title',
+      descKey: 'about.client_success_desc',
     },
   ];
 
@@ -46,13 +48,13 @@ const About = () => {
         {/* Header */}
         <div className="text-center mb-20">
           <h1 className="text-5xl lg:text-6xl font-bold text-white mb-6">
-            About
+            {t('about.title')}
             <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-              {' '}Codexa
+              {t('about.title_highlight')}
             </span>
           </h1>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            Turning ideas into profitable digital products since 2019
+            {t('about.subtitle')}
           </p>
         </div>
 
@@ -61,33 +63,18 @@ const About = () => {
           {/* Text Content */}
           <div>
             <h2 className="text-4xl font-bold text-white mb-6">
-              Building Digital Products That Matter
+              {t('about.main_title')}
             </h2>
             <div className="space-y-4 text-gray-300 text-lg leading-relaxed">
-              <p>
-                I'm a full-stack developer and digital creator specializing in building 
-                high-converting websites, mobile apps, and Telegram bots that drive real 
-                business results.
-              </p>
-              <p>
-                With over 5 years of experience and 150+ successful projects, I've helped 
-                startups launch, established businesses scale, and entrepreneurs automate 
-                their operations.
-              </p>
-              <p>
-                My approach is simple: focus on what brings value. No unnecessary features, 
-                no bloated code. Just clean, efficient solutions that solve real problems 
-                and generate measurable ROI.
-              </p>
-              <p>
-                Whether you need a complete product built from scratch or a ready-made 
-                solution customized to your needs, I deliver premium quality at startup speed.
-              </p>
+              <p>{t('about.paragraph1')}</p>
+              <p>{t('about.paragraph2')}</p>
+              <p>{t('about.paragraph3')}</p>
+              <p>{t('about.paragraph4')}</p>
             </div>
             <div className="mt-8">
               <a href="https://t.me/kudofoza" target="_blank" rel="noopener noreferrer">
                 <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 rounded-xl font-semibold transition-all duration-300 shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40">
-                  Let's Work Together
+                  {t('about.cta')}
                 </Button>
               </a>
             </div>
@@ -121,7 +108,7 @@ const About = () => {
         {/* Values */}
         <div className="mb-24">
           <h2 className="text-4xl font-bold text-white mb-12 text-center">
-            What I Stand For
+            {t('about.values_title')}
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value, idx) => (
@@ -133,9 +120,9 @@ const About = () => {
                   <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
                     <value.icon className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3">{value.title}</h3>
+                  <h3 className="text-xl font-bold text-white mb-3">{t(value.titleKey)}</h3>
                   <p className="text-gray-400 text-sm leading-relaxed">
-                    {value.description}
+                    {t(value.descKey)}
                   </p>
                 </CardContent>
               </Card>
@@ -146,10 +133,10 @@ const About = () => {
         {/* Skills */}
         <div className="bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-sm border border-white/10 rounded-3xl p-12">
           <h2 className="text-4xl font-bold text-white mb-8 text-center">
-            Technical Expertise
+            {t('about.expertise_title')}
           </h2>
           <p className="text-gray-400 text-center mb-10 max-w-2xl mx-auto">
-            Modern tech stack for building scalable, performant applications
+            {t('about.expertise_subtitle')}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             {skills.map((skill, idx) => (
@@ -166,23 +153,23 @@ const About = () => {
         {/* CTA */}
         <div className="mt-24 text-center">
           <h2 className="text-4xl font-bold text-white mb-6">
-            Ready to Start Your Project?
+            {t('about.final_cta_title')}
           </h2>
           <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
-            Let's discuss how I can help you achieve your goals
+            {t('about.final_cta_subtitle')}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
             <a href="https://t.me/kudofoza" target="_blank" rel="noopener noreferrer">
               <Button className="bg-white text-black hover:bg-gray-100 px-10 py-6 text-lg rounded-xl font-semibold transition-all duration-300 shadow-2xl hover:scale-105">
-                Contact on Telegram
+                {t('about.cta_primary')}
               </Button>
             </a>
-            <a href="mailto:ponikarchukdaria@email.com">
+            <a href="mailto:ponikarchukdaria@gmail.com">
               <Button
                 variant="outline"
                 className="border-white/40 text-white hover:bg-white/10 px-10 py-6 text-lg rounded-xl font-semibold transition-all duration-300"
               >
-                Send Email
+                {t('about.cta_secondary')}
               </Button>
             </a>
           </div>
