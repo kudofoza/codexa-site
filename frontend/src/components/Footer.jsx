@@ -1,22 +1,21 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const Footer = () => {
+  const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
 
   const footerLinks = {
-    Services: [
-      { name: 'Website Development', path: '/services' },
-      { name: 'App Development', path: '/services' },
-      { name: 'Telegram Bots', path: '/services' },
-      { name: 'SEO Optimization', path: '/services' },
+    [t('footer.services_title')]: [
+      { name: t('nav.services'), path: '/services' },
+      { name: t('nav.portfolio'), path: '/portfolio' },
+      { name: t('nav.solutions'), path: '/solutions' },
     ],
-    Company: [
-      { name: 'About', path: '/about' },
-      { name: 'Portfolio', path: '/portfolio' },
-      { name: 'Ready Solutions', path: '/solutions' },
-      { name: 'Contact', path: '/contact' },
+    [t('footer.company_title')]: [
+      { name: t('nav.about'), path: '/about' },
+      { name: t('nav.contact'), path: '/contact' },
     ],
   };
 
@@ -42,8 +41,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="text-gray-400 text-base leading-relaxed mb-6 max-w-md">
-              Building digital products that bring clients and money. 
-              Websites, apps, bots + marketing systems for modern businesses.
+              {t('footer.description')}
             </p>
             <div className="flex items-center space-x-4">
               {socialLinks.map((social) => (
@@ -86,20 +84,20 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
           <p className="text-gray-500 text-sm">
-            © {currentYear} Codexa. All rights reserved.
+            {t('footer.copyright', { year: currentYear })}
           </p>
           <div className="flex items-center space-x-6">
             <a
               href="#"
               className="text-gray-500 hover:text-white text-sm transition-colors duration-300"
             >
-              Privacy Policy
+              {t('footer.privacy')}
             </a>
             <a
               href="#"
               className="text-gray-500 hover:text-white text-sm transition-colors duration-300"
             >
-              Terms of Service
+              {t('footer.terms')}
             </a>
           </div>
         </div>
