@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, Filter } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
@@ -9,11 +10,17 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const Portfolio = () => {
+  const { t } = useTranslation();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [portfolioProjects, setPortfolioProjects] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const categories = ['All', 'Web Development', 'App Development', 'Telegram Bot'];
+  const categories = [
+    { key: 'All', label: t('portfolio.all') },
+    { key: 'Web Development', label: t('portfolio.web_development') },
+    { key: 'App Development', label: t('portfolio.app_development') },
+    { key: 'Telegram Bot', label: t('portfolio.telegram_bot') }
+  ];
 
   useEffect(() => {
     fetchPortfolio();
@@ -41,13 +48,13 @@ const Portfolio = () => {
         {/* Header */}
         <div className="text-center mb-16">
           <h1 className="text-5xl lg:text-6xl font-bold text-white mb-6">
-            Portfolio
+            {t('portfolio.title')}
             <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-              {' '}of Success
+              {t('portfolio.title_highlight')}
             </span>
           </h1>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            Real projects that delivered real results for real businesses
+            {t('portfolio.subtitle')}
           </p>
         </div>
 
@@ -55,19 +62,19 @@ const Portfolio = () => {
         <div className="flex items-center justify-center mb-12 flex-wrap gap-3">
           <div className="flex items-center space-x-2 text-gray-400 mr-4">
             <Filter className="w-5 h-5" />
-            <span className="font-medium">Filter:</span>
+            <span className="font-medium">{t('portfolio.filter')}</span>
           </div>
           {categories.map((category) => (
             <Button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
+              key={category.key}
+              onClick={() => setSelectedCategory(category.key)}
               className={`rounded-lg px-6 py-2 font-medium transition-all duration-300 ${
-                selectedCategory === category
+                selectedCategory === category.key
                   ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
                   : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white'
               }`}
             >
-              {category}
+              {category.label}
             </Button>
           ))}
         </div>
@@ -76,11 +83,11 @@ const Portfolio = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {loading ? (
             <div className="col-span-full text-center text-gray-400 py-12">
-              Loading portfolio...
+              {t('portfolio.loading')}
             </div>
           ) : filteredProjects.length === 0 ? (
             <div className="col-span-full text-center text-gray-400 py-12">
-              No projects found in this category
+              {t('portfolio.no_projects')}
             </div>
           ) : (
             filteredProjects.map((project) => (
@@ -146,14 +153,14 @@ const Portfolio = () => {
         {/* Bottom CTA */}
         <div className="mt-24 text-center bg-gradient-to-br from-blue-600/10 to-purple-600/10 backdrop-blur-sm border border-white/10 rounded-3xl p-12">
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
-            Your Project Could Be Next
+            {t('portfolio.bottom_cta_title')}
           </h2>
           <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-            Let's create something extraordinary together
+            {t('portfolio.bottom_cta_subtitle')}
           </p>
           <a href="https://t.me/kudofoza" target="_blank" rel="noopener noreferrer">
             <Button className="bg-white text-black hover:bg-gray-100 px-10 py-6 text-lg rounded-xl font-semibold transition-all duration-300 shadow-2xl hover:scale-105">
-              Start Your Project
+              {t('portfolio.bottom_cta_button')}
             </Button>
           </a>
         </div>

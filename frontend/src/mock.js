@@ -189,8 +189,8 @@ export const testimonials = [
 ];
 
 export const stats = [
-  { label: "Projects Delivered", value: "150+" },
-  { label: "Happy Clients", value: "80+" },
-  { label: "Years Experience", value: "5+" },
-  { label: "Success Rate", value: "98%" },
+  { value: "150+", key: "projects" },
+  { value: "80+", key: "clients" },
+  { value: "5+", key: "experience" },
+  { value: "98%", key: "success" },
 ];

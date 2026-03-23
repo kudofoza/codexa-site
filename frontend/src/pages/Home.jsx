@@ -1,12 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Zap, Shield, TrendingUp } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { services, portfolioProjects, stats } from '../mock';
 import * as LucideIcons from 'lucide-react';
 
 const Home = () => {
+  const { t } = useTranslation();
   const heroRef = useRef(null);
 
   useEffect(() => {
@@ -48,31 +50,31 @@ const Home = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
           <div className="inline-flex items-center space-x-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full px-4 py-2 mb-8 fade-on-scroll">
             <Sparkles className="w-4 h-4 text-blue-400" />
-            <span className="text-sm text-gray-300">Premium Digital Solutions</span>
+            <span className="text-sm text-gray-300">{t('home.badge')}</span>
           </div>
 
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight fade-on-scroll">
-            I build digital products
+            {t('home.hero_title')}
             <br />
             <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
-              that bring clients and money
+              {t('home.hero_highlight')}
             </span>
           </h1>
 
           <p className="text-xl sm:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed fade-on-scroll">
-            Websites, apps, Telegram bots + marketing systems that drive real results for modern businesses
+            {t('home.hero_subtitle')}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6 fade-on-scroll">
             <a href="https://t.me/kudofoza" target="_blank" rel="noopener noreferrer">
               <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 text-lg rounded-xl font-semibold transition-all duration-300 shadow-2xl shadow-blue-500/30 hover:shadow-blue-500/50 hover:scale-105 flex items-center space-x-2">
-                <span>Contact on Telegram</span>
+                <span>{t('home.cta_primary')}</span>
                 <ArrowRight className="w-5 h-5" />
               </Button>
             </a>
             <Link to="/portfolio">
               <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 px-8 py-6 text-lg rounded-xl font-semibold transition-all duration-300">
-                View Portfolio
+                {t('home.cta_secondary')}
               </Button>
             </Link>
           </div>
@@ -84,7 +86,7 @@ const Home = () => {
                 <div className="text-4xl lg:text-5xl font-bold text-white mb-2">
                   {stat.value}
                 </div>
-                <div className="text-gray-400 text-sm">{stat.label}</div>
+                <div className="text-gray-400 text-sm">{t(`home.stats.${stat.key}`)}</div>
               </div>
             ))}
           </div>
@@ -96,10 +98,10 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-on-scroll">
             <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6">
-              Why Choose Codexa
+              {t('home.why_choose_title')}
             </h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Premium quality meets proven results
+              {t('home.why_choose_subtitle')}
             </p>
           </div>
 
@@ -107,18 +109,18 @@ const Home = () => {
             {[
               {
                 icon: Zap,
-                title: 'Fast Delivery',
-                description: 'Launch-ready products in weeks, not months. Speed without compromising quality.',
+                titleKey: 'home.fast_delivery_title',
+                descKey: 'home.fast_delivery_desc',
               },
               {
                 icon: Shield,
-                title: 'Proven Results',
-                description: '98% success rate with 150+ projects delivered. Your success is guaranteed.',
+                titleKey: 'home.proven_results_title',
+                descKey: 'home.proven_results_desc',
               },
               {
                 icon: TrendingUp,
-                title: 'ROI Focused',
-                description: 'Every feature built to drive conversions and revenue. No vanity metrics.',
+                titleKey: 'home.roi_focused_title',
+                descKey: 'home.roi_focused_desc',
               },
             ].map((item, index) => (
               <Card
@@ -129,8 +131,8 @@ const Home = () => {
                   <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center mb-6">
                     <item.icon className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-4">{item.title}</h3>
-                  <p className="text-gray-400 leading-relaxed">{item.description}</p>
+                  <h3 className="text-2xl font-bold text-white mb-4">{t(item.titleKey)}</h3>
+                  <p className="text-gray-400 leading-relaxed">{t(item.descKey)}</p>
                 </CardContent>
               </Card>
             ))}
@@ -143,10 +145,10 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-on-scroll">
             <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6">
-              Services That Drive Results
+              {t('home.services_title')}
             </h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              From idea to launch, I handle everything
+              {t('home.services_subtitle')}
             </p>
           </div>
 
@@ -171,7 +173,7 @@ const Home = () => {
           <div className="text-center mt-12 fade-on-scroll">
             <Link to="/services">
               <Button className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-6 text-lg rounded-xl font-semibold transition-all duration-300">
-                View All Services
+                {t('home.services_cta')}
               </Button>
             </Link>
           </div>
@@ -183,10 +185,10 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-on-scroll">
             <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6">
-              Featured Work
+              {t('home.portfolio_title')}
             </h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Real projects, real results
+              {t('home.portfolio_subtitle')}
             </p>
           </div>
 
@@ -217,7 +219,7 @@ const Home = () => {
           <div className="text-center mt-12 fade-on-scroll">
             <Link to="/portfolio">
               <Button className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-6 text-lg rounded-xl font-semibold transition-all duration-300">
-                View Full Portfolio
+                {t('home.portfolio_cta')}
               </Button>
             </Link>
           </div>
@@ -229,20 +231,20 @@ const Home = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 backdrop-blur-3xl"></div>
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6 fade-on-scroll">
-            Ready to Build Something Amazing?
+            {t('home.final_cta_title')}
           </h2>
           <p className="text-xl text-gray-300 mb-12 fade-on-scroll">
-            Let's discuss your project and turn your ideas into reality
+            {t('home.final_cta_subtitle')}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6 fade-on-scroll">
             <a href="https://t.me/kudofoza" target="_blank" rel="noopener noreferrer">
               <Button className="bg-white text-black hover:bg-gray-100 px-8 py-6 text-lg rounded-xl font-semibold transition-all duration-300 shadow-2xl hover:scale-105">
-                Start Your Project
+                {t('home.final_cta_primary')}
               </Button>
             </a>
             <Link to="/solutions">
               <Button variant="outline" className="border-white/40 text-white hover:bg-white/10 px-8 py-6 text-lg rounded-xl font-semibold transition-all duration-300">
-                Browse Ready Solutions
+                {t('home.final_cta_secondary')}
               </Button>
             </Link>
           </div>
