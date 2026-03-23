@@ -1,19 +1,39 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ExternalLink, Filter } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
-import { portfolioProjects } from '../mock';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Portfolio = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [portfolioProjects, setPortfolioProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const categories = ['All', 'Web Development', 'App Development', 'Telegram Bot'];
 
-  const filteredProjects =
-    selectedCategory === 'All'
-      ? portfolioProjects
-      : portfolioProjects.filter((project) => project.category === selectedCategory);
+  useEffect(() => {
+    fetchPortfolio();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedCategory]);
+
+  const fetchPortfolio = async () => {
+    try {
+      setLoading(true);
+      const params = selectedCategory !== 'All' ? { category: selectedCategory } : {};
+      const response = await axios.get(`${API}/portfolio`, { params });
+      setPortfolioProjects(response.data);
+    } catch (error) {
+      console.error('Error fetching portfolio:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const filteredProjects = portfolioProjects;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-24">
@@ -54,7 +74,16 @@ const Portfolio = () => {
 
         {/* Projects Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
+          {loading ? (
+            <div className="col-span-full text-center text-gray-400 py-12">
+              Loading portfolio...
+            </div>
+          ) : filteredProjects.length === 0 ? (
+            <div className="col-span-full text-center text-gray-400 py-12">
+              No projects found in this category
+            </div>
+          ) : (
+            filteredProjects.map((project) => (
             <Card
               key={project.id}
               className="bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-sm border-white/10 overflow-hidden hover:scale-105 hover:border-blue-500/30 transition-all duration-500 group"
@@ -110,7 +139,8 @@ const Portfolio = () => {
                 </div>
               </CardContent>
             </Card>
-          ))}
+            ))
+          )}
         </div>
 
         {/* Bottom CTA */}

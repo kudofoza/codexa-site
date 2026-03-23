@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Globe } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from './ui/button';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { t, i18n } = useTranslation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,15 +19,19 @@ const Header = () => {
   }, []);
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Services', path: '/services' },
-    { name: 'Portfolio', path: '/portfolio' },
-    { name: 'Ready Solutions', path: '/solutions' },
-    { name: 'About', path: '/about' },
-    { name: 'Contact', path: '/contact' },
+    { name: t('nav.home'), path: '/' },
+    { name: t('nav.services'), path: '/services' },
+    { name: t('nav.portfolio'), path: '/portfolio' },
+    { name: t('nav.solutions'), path: '/solutions' },
+    { name: t('nav.about'), path: '/about' },
+    { name: t('nav.contact'), path: '/contact' },
   ];
 
   const isActive = (path) => location.pathname === path;
+
+  const changeLanguage = (lng) => {
+    i18n.changeLanguage(lng);
+  };
 
   return (
     <header
@@ -66,13 +72,36 @@ const Header = () => {
 
           {/* CTA Button */}
           <div className="hidden lg:flex items-center space-x-4">
+            {/* Language Switcher */}
+            <div className="flex items-center space-x-1 bg-white/5 rounded-lg p-1">
+              <button
+                onClick={() => changeLanguage('en')}
+                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-300 ${
+                  i18n.language === 'en'
+                    ? 'bg-blue-600 text-white'
+                    : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                onClick={() => changeLanguage('ua')}
+                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-300 ${
+                  i18n.language === 'ua'
+                    ? 'bg-blue-600 text-white'
+                    : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                UA
+              </button>
+            </div>
             <a
               href="https://t.me/kudofoza"
               target="_blank"
               rel="noopener noreferrer"
             >
               <Button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-all duration-300 shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40">
-                Contact on Telegram
+                {t('header.cta')}
               </Button>
             </a>
           </div>
@@ -109,6 +138,32 @@ const Header = () => {
                 {link.name}
               </Link>
             ))}
+            
+            {/* Mobile Language Switcher */}
+            <div className="flex items-center justify-center space-x-2 pt-4 pb-2">
+              <Globe className="w-4 h-4 text-gray-400" />
+              <button
+                onClick={() => changeLanguage('en')}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
+                  i18n.language === 'en'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-white/5 text-gray-400 hover:text-white'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                onClick={() => changeLanguage('ua')}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
+                  i18n.language === 'ua'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-white/5 text-gray-400 hover:text-white'
+                }`}
+              >
+                UA
+              </button>
+            </div>
+            
             <a
               href="https://t.me/kudofoza"
               target="_blank"
@@ -116,7 +171,7 @@ const Header = () => {
               className="block mt-4"
             >
               <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300">
-                Contact on Telegram
+                {t('header.cta')}
               </Button>
             </a>
           </nav>

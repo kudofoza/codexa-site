@@ -1,0 +1,301 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "solutions": "Ready Solutions",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "header": {
+    "cta": "Contact on Telegram"
+  },
+  "home": {
+    "badge": "Premium Digital Solutions",
+    "hero_title": "I build digital products",
+    "hero_highlight": "that bring clients and money",
+    "hero_subtitle": "Websites, apps, Telegram bots + marketing systems that drive real results for modern businesses",
+    "cta_primary": "Contact on Telegram",
+    "cta_secondary": "View Portfolio",
+    "stats": {
+      "projects": "Projects Delivered",
+      "clients": "Happy Clients",
+      "experience": "Years Experience",
+      "success": "Success Rate"
+    },
+    "why_choose": {
+      "title": "Why Choose Codexa",
+      "subtitle": "Premium quality meets proven results",
+      "fast_delivery": {
+        "title": "Fast Delivery",
+        "description": "Launch-ready products in weeks, not months. Speed without compromising quality."
+      },
+      "proven_results": {
+        "title": "Proven Results",
+        "description": "98% success rate with 150+ projects delivered. Your success is guaranteed."
+      },
+      "roi_focused": {
+        "title": "ROI Focused",
+        "description": "Every feature built to drive conversions and revenue. No vanity metrics."
+      }
+    },
+    "services_section": {
+      "title": "Services That Drive Results",
+      "subtitle": "From idea to launch, I handle everything",
+      "cta": "View All Services"
+    },
+    "portfolio_section": {
+      "title": "Featured Work",
+      "subtitle": "Real projects, real results",
+      "cta": "View Full Portfolio"
+    },
+    "final_cta": {
+      "title": "Ready to Build Something Amazing?",
+      "subtitle": "Let's discuss your project and turn your ideas into reality",
+      "cta_primary": "Start Your Project",
+      "cta_secondary": "Browse Ready Solutions"
+    }
+  },
+  "services": {
+    "title": "Services That",
+    "title_highlight": " Drive Results",
+    "subtitle": "End-to-end solutions focused on delivering measurable outcomes for your business",
+    "whats_included": "What's Included:",
+    "our_process": "Our Process",
+    "proven_results": "Proven Results",
+    "get_started": "Get Started",
+    "bottom_cta": {
+      "title": "Not Sure Which Service You Need?",
+      "subtitle": "Let's have a conversation about your goals and find the perfect solution",
+      "cta": "Schedule a Free Consultation"
+    },
+    "list": {
+      "web_dev": {
+        "title": "Website Development",
+        "description": "High-converting landing pages and complex web applications. Built with modern tech stack for speed and SEO.",
+        "results": "Average 40% increase in conversion rate",
+        "features": [
+          "Responsive design for all devices",
+          "SEO optimization included",
+          "Performance optimization (90+ PageSpeed)",
+          "Content management system",
+          "Analytics integration"
+        ],
+        "process": ["Discovery & Strategy", "Design & Prototyping", "Development", "Testing & Launch", "Ongoing Support"]
+      },
+      "app_dev": {
+        "title": "App Development",
+        "description": "Native and cross-platform mobile applications. From MVP to full-scale product launch.",
+        "results": "50+ apps launched successfully",
+        "features": [
+          "iOS and Android development",
+          "Native or cross-platform",
+          "App Store optimization",
+          "Push notifications",
+          "In-app purchases integration"
+        ],
+        "process": ["Concept Validation", "UX/UI Design", "Development & Testing", "Beta Testing", "Store Submission"]
+      },
+      "telegram_bots": {
+        "title": "Telegram Bots",
+        "description": "Automation bots, payment systems, CRM integrations. Connect your business to 800M+ users.",
+        "results": "Bots processing 10K+ daily interactions",
+        "features": [
+          "Custom bot functionality",
+          "Payment integration",
+          "CRM and API connections",
+          "Automated workflows",
+          "Analytics dashboard"
+        ],
+        "process": ["Requirements Analysis", "Bot Architecture", "Development", "Testing", "Deployment & Monitoring"]
+      },
+      "seo": {
+        "title": "SEO Optimization",
+        "description": "Technical SEO, content strategy, link building. Get found by customers actively searching for you.",
+        "results": "3x organic traffic growth in 6 months",
+        "features": [
+          "Technical SEO audit",
+          "Keyword research & strategy",
+          "On-page optimization",
+          "Content recommendations",
+          "Monthly performance reports"
+        ],
+        "process": ["Site Audit", "Strategy Development", "Implementation", "Content Optimization", "Ongoing Monitoring"]
+      },
+      "ads": {
+        "title": "Ads Management",
+        "description": "Google Ads, Facebook Ads, targeted campaigns. Pay only for results, not experiments.",
+        "results": "Average ROAS: 4.2x",
+        "features": [
+          "Campaign strategy & setup",
+          "A/B testing",
+          "Conversion tracking",
+          "Budget optimization",
+          "Detailed ROI reporting"
+        ],
+        "process": ["Audience Research", "Campaign Setup", "Ad Creation", "Launch & Monitoring", "Optimization"]
+      }
+    }
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "title_highlight": " of Success",
+    "subtitle": "Real projects that delivered real results for real businesses",
+    "filter": "Filter:",
+    "categories": {
+      "all": "All",
+      "web": "Web Development",
+      "app": "App Development",
+      "bot": "Telegram Bot"
+    },
+    "bottom_cta": {
+      "title": "Your Project Could Be Next",
+      "subtitle": "Let's create something extraordinary together",
+      "cta": "Start Your Project"
+    }
+  },
+  "solutions": {
+    "badge": "Ready-Made Digital Products",
+    "title": "Launch Your Business",
+    "title_highlight": " Today",
+    "subtitle": "Pre-built solutions that save months of development time and thousands in costs",
+    "popular": "Popular",
+    "problem": "Problem",
+    "solution": "Solution",
+    "monetization": "Monetization",
+    "tech_stack": "Tech Stack",
+    "one_time": "One-time payment",
+    "full_source": "Full source code",
+    "buy_now": "Buy Now",
+    "features": {
+      "title": "What You Get With Every Product",
+      "instant_access": {
+        "title": "Instant Access",
+        "description": "Download immediately after purchase. Start building right away."
+      },
+      "full_source": {
+        "title": "Full Source Code",
+        "description": "Complete access to customize and brand as your own."
+      },
+      "documentation": {
+        "title": "Documentation",
+        "description": "Detailed setup guides and best practices included."
+      }
+    },
+    "custom_cta": {
+      "title": "Need Something Custom?",
+      "subtitle": "I can build exactly what you need from scratch",
+      "cta": "Request Custom Development"
+    }
+  },
+  "about": {
+    "title": "About",
+    "title_highlight": " Codexa",
+    "subtitle": "Turning ideas into profitable digital products since 2019",
+    "main_title": "Building Digital Products That Matter",
+    "paragraphs": [
+      "I'm a full-stack developer and digital creator specializing in building high-converting websites, mobile apps, and Telegram bots that drive real business results.",
+      "With over 5 years of experience and 150+ successful projects, I've helped startups launch, established businesses scale, and entrepreneurs automate their operations.",
+      "My approach is simple: focus on what brings value. No unnecessary features, no bloated code. Just clean, efficient solutions that solve real problems and generate measurable ROI.",
+      "Whether you need a complete product built from scratch or a ready-made solution customized to your needs, I deliver premium quality at startup speed."
+    ],
+    "cta": "Let's Work Together",
+    "values": {
+      "title": "What I Stand For",
+      "quality_code": {
+        "title": "Quality Code",
+        "description": "Clean, maintainable, and scalable code that stands the test of time."
+      },
+      "fast_delivery": {
+        "title": "Fast Delivery",
+        "description": "Launch-ready products delivered on time, every time."
+      },
+      "results_focus": {
+        "title": "Results Focus",
+        "description": "Every feature built to drive conversions and revenue."
+      },
+      "client_success": {
+        "title": "Client Success",
+        "description": "98% success rate with 150+ projects delivered."
+      }
+    },
+    "expertise": {
+      "title": "Technical Expertise",
+      "subtitle": "Modern tech stack for building scalable, performant applications"
+    },
+    "final_cta": {
+      "title": "Ready to Start Your Project?",
+      "subtitle": "Let's discuss how I can help you achieve your goals",
+      "cta_primary": "Contact on Telegram",
+      "cta_secondary": "Send Email"
+    }
+  },
+  "contact": {
+    "title": "Let's Build",
+    "title_highlight": " Together",
+    "subtitle": "Have a project in mind? Let's discuss how I can help you achieve your goals",
+    "form": {
+      "title": "Send a Message",
+      "name": "Your Name",
+      "name_placeholder": "John Doe",
+      "email": "Email Address",
+      "email_placeholder": "john@example.com",
+      "subject": "Subject",
+      "subject_placeholder": "Project Inquiry",
+      "message": "Message",
+      "message_placeholder": "Tell me about your project...",
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "success_title": "Message Sent!",
+      "success_description": "Thanks for reaching out. I'll get back to you within 24 hours."
+    },
+    "methods": {
+      "title": "Get In Touch",
+      "telegram": {
+        "title": "Telegram",
+        "description": "Fastest way to reach me"
+      },
+      "email": {
+        "title": "Email",
+        "description": "For detailed inquiries"
+      },
+      "response_time": {
+        "title": "Response Time",
+        "description": "Typical turnaround",
+        "value": "Within 24 hours"
+      }
+    },
+    "quick_cta": {
+      "title": "Prefer Telegram?",
+      "subtitle": "Get instant responses and start your project today",
+      "cta": "Open Telegram Chat"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "q1": {
+        "question": "What is your typical response time?",
+        "answer": "I respond to all inquiries within 24 hours, usually much faster via Telegram."
+      },
+      "q2": {
+        "question": "Do you work with clients globally?",
+        "answer": "Yes! I work with clients worldwide across all time zones."
+      },
+      "q3": {
+        "question": "What information should I include in my message?",
+        "answer": "Project goals, timeline, budget range, and any specific requirements you have."
+      },
+      "q4": {
+        "question": "Can we schedule a call?",
+        "answer": "Absolutely! After initial contact, we can arrange a call to discuss details."
+      }
+    }
+  },
+  "footer": {
+    "description": "Building digital products that bring clients and money. Websites, apps, bots + marketing systems for modern businesses.",
+    "services_title": "Services",
+    "company_title": "Company",
+    "copyright": "© {{year}} Codexa. All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  }
+}

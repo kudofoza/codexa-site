@@ -1,12 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ShoppingCart, Check, Sparkles, Zap, DollarSign } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
-import { readySolutions } from '../mock';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const ReadySolutions = () => {
-  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [readySolutions, setReadySolutions] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
+  const fetchProducts = async () => {
+    try {
+      setLoading(true);
+      const response = await axios.get(`${API}/products`);
+      setReadySolutions(response.data);
+    } catch (error) {
+      console.error('Error fetching products:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black pt-32 pb-24">
@@ -30,7 +50,16 @@ const ReadySolutions = () => {
 
         {/* Products Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {readySolutions.map((product) => (
+          {loading ? (
+            <div className="col-span-full text-center text-gray-400 py-12">
+              Loading products...
+            </div>
+          ) : readySolutions.length === 0 ? (
+            <div className="col-span-full text-center text-gray-400 py-12">
+              No products available
+            </div>
+          ) : (
+            readySolutions.map((product) => (
             <Card
               key={product.id}
               className={`bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-sm border-white/10 overflow-hidden hover:scale-105 transition-all duration-500 group relative ${
@@ -116,7 +145,8 @@ const ReadySolutions = () => {
                 </div>
               </CardContent>
             </Card>
-          ))}
+          ))
+          )}
         </div>
 
         {/* Features Section */}

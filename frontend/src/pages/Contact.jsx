@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
-import { Send, Mail, MessageSquare, MapPin, Clock } from 'lucide-react';
+import { Send, Mail, MessageSquare, Clock } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
-import { useToast } from '../hooks/use-toast';
+import { toast } from 'sonner';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Contact = () => {
-  const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -27,11 +30,10 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission (replace with actual API call later)
-    setTimeout(() => {
-      toast({
-        title: 'Message Sent!',
-        description: "Thanks for reaching out. I'll get back to you within 24 hours.",
+    try {
+      await axios.post(`${API}/contact`, formData);
+      toast.success('Message Sent!', {
+        description: "Thanks for reaching out. I'll get back to you within 24 hours."
       });
       setFormData({
         name: '',
@@ -39,8 +41,14 @@ const Contact = () => {
         subject: '',
         message: '',
       });
+    } catch (error) {
+      console.error('Error submitting contact form:', error);
+      toast.error('Failed to send message', {
+        description: 'Please try again or contact me directly on Telegram.'
+      });
+    } finally {
       setIsSubmitting(false);
-    }, 1000);
+    }
   };
 
   const contactMethods = [
